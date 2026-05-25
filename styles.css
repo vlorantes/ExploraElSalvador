@@ -1,0 +1,91 @@
+/* Configuración General */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+html { scroll-behavior: smooth; }
+
+/* Navbar (Flexbox: space-between) */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: #004e92;
+    color: white;
+}
+.navbar a { color: white; text-decoration: none; margin-left: 15px; }
+
+/* Hero (Flexbox: Centrado) */
+.hero {
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('imgs/Vanner.jpg') center/cover;
+    color: white;
+}
+
+/* Galería (CSS Grid con repeat y auto-fit) */
+.galeria-container { padding: 50px 5%; text-align: center; }
+.grid-galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+/* Tarjetas y Efectos (Extras) */
+.card {
+    border-radius: 10px;
+    overflow: hidden;
+    background: #eee;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+.card img { width: 100%; height: 200px; object-fit: cover; }
+.card h3 { padding: 15px; font-size: 1.1rem; color: #004e92; }
+
+/* Banner de Imagen */
+.banner-imagen {
+    height: 250px;
+    background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('Imgs/Vanner.jpg') center/cover fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+/* Información (Flexbox) */
+.info-section {
+    display: flex;
+    flex-wrap: wrap; /* Requerido para responsividad */
+    gap: 20px;
+    padding: 50px 5%;
+}
+.info-column { flex: 1; min-width: 280px; background: #fff; padding: 20px; }
+
+/* Footer (Flexbox) */
+.footer {
+    display: flex;
+    justify-content: center;
+    padding: 30px;
+    background: #222;
+    color: white;
+}
+
+/* --- RESPONSIVIDAD OBLIGATORIA --- */
+
+/* Móvil: max-width: 600px */
+@media (max-width: 600px) {
+    .header { flex-direction: column; gap: 10px; }
+    .grid-galeria { grid-template-columns: 1fr; }
+}
+
+/* Tablet: max-width: 900px */
+@media (max-width: 900px) and (min-width: 601px) {
+    .grid-galeria { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Escritorio: min-width: 901px */
+@media (min-width: 901px) {
+    .grid-galeria { grid-template-columns: repeat(3, 1fr); }
+}
